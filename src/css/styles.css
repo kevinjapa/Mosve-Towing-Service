@@ -60,10 +60,18 @@ ul, ol { margin: 0; padding: 0; }
 /* announcement */
 .announcement { background: #0a0f13; color: #cfd8de; font-size: 12px; letter-spacing: .02em; border-bottom: 1px solid rgba(224,138,58,.25); }
 .announcement__inner { min-height: 40px; display: flex; align-items: center; gap: 10px; }
-.announcement__inner > a { margin-left: auto; color: var(--amber-soft); font-weight: 600; transition: color .2s ease; }
-.announcement__inner > a:hover { color: #fff; }
-.announcement__inner > a span { display: inline-block; transition: transform .2s ease; }
-.announcement__inner > a:hover span { transform: translateX(4px); }
+.announcement__actions { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+.announcement__link { color: var(--amber-soft); font-weight: 600; transition: color .2s ease; }
+.announcement__link:hover { color: #fff; }
+.announcement__link span { display: inline-block; transition: transform .2s ease; }
+.announcement__link:hover span { transform: translateX(4px); }
+.announcement__social {
+  display: grid; width: 26px; height: 26px; place-items: center;
+  border: 1px solid rgba(255,255,255,.16); border-radius: 50%;
+  color: #d9e2e8; transition: color .2s ease, border-color .2s ease, transform .2s ease;
+}
+.announcement__social svg { width: 14px; height: 14px; }
+.announcement__social:hover { color: #fff; border-color: var(--amber); transform: translateY(-2px); }
 .status-dot {
   width: 8px; height: 8px; flex: none; border-radius: 50%; background: #6fd3a3;
   box-shadow: 0 0 0 4px rgba(111,211,163,.12);
@@ -505,9 +513,11 @@ ul, ol { margin: 0; padding: 0; }
   border-radius: 4px; background: rgba(224,138,58,.15); color: var(--amber-soft);
 }
 .contact-method__icon--whatsapp { background: rgba(75,189,130,.14); color: #7dd9a8; }
+.contact-method__icon--mail { background: rgba(120,160,192,.14); color: #9bc7e6; }
+.contact-method__icon--facebook { background: rgba(66,103,244,.16); color: #8fb0ff; }
 .contact-method__icon svg { width: 20px; height: 20px; }
 .contact-method small { display: block; color: #a9b7c1; font-size: 11px; margin-bottom: 2px; }
-.contact-method strong { display: block; color: #fff; font-size: 16px; font-weight: 700; }
+.contact-method strong { display: block; color: #fff; font-size: 16px; font-weight: 700; overflow-wrap: anywhere; }
 .contact-method__arrow { margin-left: auto; color: #8ea0ab; font-size: 18px; transition: transform .25s ease, color .25s ease; }
 .contact-method:hover .contact-method__arrow { transform: translate(2px, -2px); color: var(--amber-soft); }
 .contact__availability { display: flex; align-items: center; gap: 10px; margin-top: 24px; color: #c7d3db; font-size: 13px; font-weight: 500; }
@@ -563,6 +573,15 @@ ul, ol { margin: 0; padding: 0; }
 .footer__links { display: flex; flex-wrap: wrap; gap: 10px 24px; }
 .footer__links a { color: #aebbc4; font-size: 13px; font-weight: 500; transition: color .2s ease; }
 .footer__links a:hover { color: var(--amber-soft); }
+.footer__social { display: flex; align-items: center; gap: 10px; }
+.social-link {
+  display: grid; width: 40px; height: 40px; place-items: center;
+  border: 1px solid rgba(255,255,255,.14); border-radius: 4px;
+  background: rgba(255,255,255,.03); color: #cdd8df;
+  transition: transform .25s ease, border-color .25s ease, background .25s ease, color .25s ease;
+}
+.social-link svg { width: 19px; height: 19px; }
+.social-link:hover { transform: translateY(-3px); border-color: rgba(224,138,58,.55); background: rgba(224,138,58,.12); color: #fff; }
 .footer__bottom {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   min-height: 56px; padding: 10px 0 18px; border-top: 1px solid rgba(255,255,255,.1);
@@ -593,6 +612,31 @@ ul, ol { margin: 0; padding: 0; }
 
 /* quickbar mobile */
 .quickbar { display: none; }
+.quickbar__btn {
+  min-height: 58px; padding: 8px 12px; gap: 10px;
+  justify-content: flex-start; text-align: left; border-radius: 4px;
+  box-shadow: 0 8px 20px rgba(0,0,0,.22);
+}
+.quickbar__btn--call {
+  background: var(--amber); color: #1a1714;
+  border: 1px solid #f0ad67;
+  box-shadow: 0 8px 22px rgba(224,138,58,.28);
+}
+.quickbar__btn--call:hover { background: #efa352; }
+.quickbar__btn--wa {
+  background: #2fb974; color: #fff;
+  border: 1px solid #5ed69a;
+  box-shadow: 0 8px 22px rgba(47,185,116,.24);
+}
+.quickbar__btn--wa:hover { background: #3bc883; }
+.quickbar__icon {
+  display: grid; width: 38px; height: 38px; flex: none; place-items: center;
+  border-radius: 4px; background: rgba(0,0,0,.14);
+}
+.quickbar__icon svg { width: 20px; height: 20px; stroke-width: 2; }
+.quickbar__text { display: grid; gap: 1px; line-height: 1.15; }
+.quickbar__text small { font-size: 10px; font-weight: 500; opacity: .82; letter-spacing: .02em; }
+.quickbar__text strong { font-size: 15px; font-weight: 700; letter-spacing: .01em; }
 
 /* responsive */
 @media (max-width: 1120px) {
@@ -622,7 +666,8 @@ ul, ol { margin: 0; padding: 0; }
   html { scroll-padding-top: 76px; }
   .container { width: min(var(--content-width), calc(100% - 40px)); }
   .announcement__inner { min-height: 38px; font-size: 11px; }
-  .announcement__inner > a { display: none; }
+  .announcement__link { display: none; }
+  .announcement__actions { gap: 8px; }
   .header__inner { min-height: 70px; }
   .brand img { width: 38px; height: 38px; }
   .brand__word { font-size: 22px; }
@@ -688,13 +733,19 @@ ul, ol { margin: 0; padding: 0; }
     background: rgba(12,17,22,.96); border-top: 1px solid rgba(224,138,58,.25);
     backdrop-filter: blur(10px);
   }
-  .quickbar .button { min-height: 48px; width: 100%; }
-  .notice { bottom: 96px; }
+  .quickbar { gap: 8px; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+  .quickbar .button { min-height: 58px; width: 100%; }
+  .quickbar__btn { padding: 8px 10px; gap: 8px; }
+  .quickbar__icon { width: 34px; height: 34px; }
+  .quickbar__text strong { font-size: 14px; }
+  .notice { bottom: 100px; }
 }
 @media (max-width: 420px) {
   .hero h1 { font-size: 44px; }
   .hero__trust { flex-direction: column; align-items: flex-start; }
   .footer__top > p { font-size: 18px; }
+  .quickbar__icon { display: none; }
+  .quickbar__btn { justify-content: center; text-align: center; }
 }
 
 @media (prefers-reduced-motion: reduce) {

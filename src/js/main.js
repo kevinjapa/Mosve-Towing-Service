@@ -6,7 +6,17 @@
   const header = document.querySelector("#site-header");
   const phone = String(config.phone || "").trim();
   const whatsapp = String(config.whatsapp || "").replace(/\D/g, "");
+  const email = String(config.email || "").trim();
+  const facebook = String(config.facebook || "").trim();
   let noticeTimer;
+
+  const setUnavailable = (link, label, message) => {
+    link.setAttribute("aria-label", label);
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      announce(message);
+    });
+  };
 
   const announce = (message) => {
     if (!notice) return;
@@ -16,7 +26,7 @@
     noticeTimer = window.setTimeout(() => notice.classList.remove("is-visible"), 5200);
   };
 
-  // Contact links (phone / WhatsApp)
+  // Contact links (phone / WhatsApp / email / Facebook)
   document.querySelectorAll('[data-contact="phone"]').forEach((link) => {
     if (phone) {
       link.href = `tel:${phone.replace(/[^\d+]/g, "")}`;
@@ -24,11 +34,11 @@
       const label = link.querySelector("[data-phone-label]");
       if (label) label.textContent = phone;
     } else {
-      link.setAttribute("aria-label", "Configura el teléfono en src/js/config.js para habilitar las llamadas");
-      link.addEventListener("click", (event) => {
-        event.preventDefault();
-        announce("Agrega el teléfono de MOSVE en src/js/config.js para activar las llamadas.");
-      });
+      setUnavailable(
+        link,
+        "Configura el teléfono en src/js/config.js para habilitar las llamadas",
+        "Agrega el teléfono de MOSVE en src/js/config.js para activar las llamadas."
+      );
     }
   });
 
@@ -39,11 +49,41 @@
       link.rel = "noopener noreferrer";
       link.removeAttribute("aria-disabled");
     } else {
-      link.setAttribute("aria-label", "Configura WhatsApp en src/js/config.js para habilitar los mensajes");
-      link.addEventListener("click", (event) => {
-        event.preventDefault();
-        announce("Agrega el número de WhatsApp de MOSVE en src/js/config.js para activar los mensajes.");
-      });
+      setUnavailable(
+        link,
+        "Configura WhatsApp en src/js/config.js para habilitar los mensajes",
+        "Agrega el número de WhatsApp de MOSVE en src/js/config.js para activar los mensajes."
+      );
+    }
+  });
+
+  document.querySelectorAll('[data-contact="email"]').forEach((link) => {
+    if (email) {
+      link.href = `mailto:${email}`;
+      link.removeAttribute("aria-disabled");
+      const label = link.querySelector("[data-email-label]");
+      if (label) label.textContent = email;
+    } else {
+      setUnavailable(
+        link,
+        "Configura el correo en src/js/config.js",
+        "Agrega el correo de MOSVE en src/js/config.js para activar el envío de correos."
+      );
+    }
+  });
+
+  document.querySelectorAll('[data-contact="facebook"]').forEach((link) => {
+    if (facebook) {
+      link.href = facebook;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.removeAttribute("aria-disabled");
+    } else {
+      setUnavailable(
+        link,
+        "Configura Facebook en src/js/config.js",
+        "Agrega el enlace de Facebook de MOSVE en src/js/config.js."
+      );
     }
   });
 
@@ -133,8 +173,7 @@
         window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(body)}`, "_blank", "noopener,noreferrer");
         if (feedback) feedback.textContent = "Se abrió WhatsApp con tu solicitud. Confirma el envío desde la aplicación.";
         form.reset();
-      } else if (config.email && String(config.email).trim()) {
-        const email = String(config.email).trim();
+      } else if (email) {
         window.location.href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(`Solicitud de asistencia - ${service}`)}&body=${encodeURIComponent(body)}`;
         if (feedback) feedback.textContent = "Se abrió tu aplicación de correo con la solicitud lista para enviar.";
       } else {
