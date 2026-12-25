@@ -20,11 +20,3 @@ Sitio en español para un negocio de grúa y asistencia vial. Está hecho con HT
 
 El formulario abre WhatsApp con el mensaje preparado si se configuró un número; si no, usa el correo configurado. El visitante debe confirmar el envío en su propia aplicación. Como GitHub Pages solo sirve archivos estáticos, no se almacenan formularios ni se envían automáticamente.
 
-## Publicar con GitHub Pages
-
-1. Sube el contenido de este proyecto a la rama principal de un repositorio de GitHub.
-2. En el repositorio, abre **Settings → Pages**.
-3. En **Build and deployment**, elige **Deploy from a branch**, selecciona la rama principal y la carpeta **/(root)**, y guarda.
-4. Espera a que finalice la publicación y abre la URL que muestra GitHub Pages.
-
-`index.html` está en la raíz y las rutas de estilos, scripts e imágenes son relativas, por lo que funcionan tanto en una página de usuario como en una página de proyecto.
