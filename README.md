@@ -1,4 +1,4 @@
-# MOSVE — sitio estático
+# MOSVE — sitio
 
 Sitio en español para un negocio de grúa y asistencia vial. Está hecho con HTML, CSS y JavaScript sin dependencias ni pasos de compilación, y se puede publicar directamente con GitHub Pages.
 
